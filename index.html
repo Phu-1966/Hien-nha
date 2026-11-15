@@ -688,7 +688,41 @@ dialog::backdrop {
 
   🏡 Về trang chủ
 
-</a><video class="intro-video" autoplay muted loop playsinline preload="metadata">
+</a>
+
+<button id="hnAudioButton" type="button"
+
+  aria-label="Bật âm thanh Hiên Nhà"
+
+  aria-pressed="false"
+
+  style="position:fixed;
+
+  top:12px;right:12px;z-index:9999;
+
+  padding:10px 14px;border-radius:24px;
+
+  background:rgba(248,240,226,.94);color:#61472f;
+
+  border:1px solid rgba(97,71,47,.25);
+
+  font:600 13px/1.2 system-ui,sans-serif;
+
+  box-shadow:0 2px 10px rgba(40,25,12,.16);
+
+  cursor:pointer;">
+
+  🔇 Âm thanh
+
+</button>
+
+<audio id="hnAmbientAudio"
+
+  src="hien-nha-night-ambience.mp3"
+
+  loop preload="none"></audio>
+
+<video class="intro-video" autoplay muted loop playsinline preload="metadata">
 
   <source src="Hien-nha.MP4" type="video/mp4">
 
@@ -791,6 +825,69 @@ dialog::backdrop {
 </dialog>
 
 <script>
+  // Âm thanh đêm bên Hiên Nhà
+
+const hnAudio = document.getElementById('hnAmbientAudio');
+
+const hnAudioButton = document.getElementById('hnAudioButton');
+
+hnAudio.volume = 0.22;
+
+hnAudioButton.addEventListener('click', async () => {
+
+  if (hnAudio.paused) {
+
+    try {
+
+      await hnAudio.play();
+
+      hnAudioButton.textContent = '🔊 Âm thanh';
+
+      hnAudioButton.style.background = '#dce9d8';
+
+      hnAudioButton.style.color = '#315b38';
+
+      hnAudioButton.setAttribute('aria-pressed', 'true');
+
+      hnAudioButton.setAttribute(
+
+        'aria-label',
+
+        'Tắt âm thanh Hiên Nhà'
+
+      );
+
+    } catch (error) {
+
+      console.error('Lỗi phát âm thanh:', error);
+
+      alert('Chưa phát được âm thanh. Bạn thử lại nhé!');
+
+    }
+
+  } else {
+
+    hnAudio.pause();
+
+    hnAudioButton.textContent = '🔇 Âm thanh';
+
+    hnAudioButton.style.background = 'rgba(248,240,226,.94)';
+
+    hnAudioButton.style.color = '#61472f';
+
+    hnAudioButton.setAttribute('aria-pressed', 'false');
+
+    hnAudioButton.setAttribute(
+
+      'aria-label',
+
+      'Bật âm thanh Hiên Nhà'
+
+    );
+
+  }
+
+});
 
 const books = [
 
